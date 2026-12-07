@@ -69,7 +69,7 @@ a {
     min-height: 100dvh;
     padding: 90px 0;
     background-color: var(--ink);
-    background-image: url("../img/first2.jpg");
+    background-image: url("../img/goa.jpeg");
     background-size: cover;
     background-position: center;
     color: var(--ink);
@@ -210,8 +210,46 @@ a {
     color: var(--saffron_dark);
 }
 
+.tab_ring {
+    flex: none;
+    margin-left: auto;
+    width: 22px;
+    height: 22px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.tabs_list.is_switching .tab_btn.is_active .tab_ring {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.tab_ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.tab_ring_bg {
+    fill: none;
+    stroke: rgba(43, 33, 24, 0.15);
+    stroke-width: 2.5;
+}
+
+.tab_ring_fill {
+    fill: none;
+    stroke: var(--saffron_dark);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 100.5;
+    stroke-dashoffset: calc(100.5px * (1 - var(--ring, 0)));
+    transition: stroke-dashoffset 0.12s linear;
+}
+
 .tabs_panels {
     min-width: 0;
+    transition: opacity 0.22s ease;
 }
 
 .tab_panel[hidden] {
@@ -409,6 +447,8 @@ a {
 
     .first_section {
         padding: 70px 0;
+        background-image: linear-gradient(rgba(251, 246, 238, 0.35), rgba(251, 246, 238, 0.35)), url("../img/goa.jpeg");
+        background-position: 30% center;
     }
 
     .first_title {
@@ -450,6 +490,10 @@ a {
     .tab_btn_icon {
         width: 22px;
         height: 22px;
+    }
+
+    .tab_ring {
+        display: none;
     }
 
     .section_head {

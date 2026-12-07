@@ -1,0 +1,504 @@
+:root {
+    --ink: #2b2118;
+    --muted: #7a6a5a;
+    --paper: #fbf6ee;
+    --sand: #f3e7d6;
+    --saffron: #d9822b;
+    --saffron_dark: #b5641a;
+    --line: #e4d5c0;
+    --ff_head: "Marcellus", Georgia, serif;
+    --ff_body: "Mulish", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--ff_body);
+    font-size: 17px;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+    margin: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--saffron_dark);
+}
+
+[class$="_inner"] {
+    position: relative;
+    z-index: 2;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.first_section {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 90px 0;
+    background-color: var(--ink);
+    background-image: url("../img/first2.jpg");
+    background-size: cover;
+    background-position: center;
+    color: var(--ink);
+    text-align: center;
+}
+
+.first_section_inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1320px;
+}
+
+.first_kicker {
+    font-family: var(--ff_head);
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--saffron_dark);
+}
+
+.first_title {
+    margin-top: 10px;
+    font-family: var(--ff_head);
+    font-weight: 400;
+    font-size: 96px;
+    line-height: 1;
+}
+
+.first_subtitle {
+    margin-top: 16px;
+    font-family: var(--ff_head);
+    font-size: 24px;
+    color: var(--ink);
+}
+
+.scroll_hint {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    transform: translateX(-50%);
+    display: block;
+    padding: 6px;
+}
+
+.scroll_hint_track {
+    display: block;
+    position: relative;
+    width: 3px;
+    height: 72px;
+    border-radius: 3px;
+    background: rgba(43, 33, 24, 0.3);
+    overflow: hidden;
+}
+
+.scroll_hint_shine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 55%;
+    border-radius: 3px;
+    background: linear-gradient(to bottom, rgba(43, 33, 24, 0), var(--ink));
+    animation: scroll_shine 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes scroll_shine {
+    0% {
+        transform: translateY(-110%);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(240%);
+        opacity: 0;
+    }
+}
+
+.tabs_section {
+    padding: 90px 0 110px;
+}
+
+.tabs_layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 56px;
+    align-items: start;
+}
+
+.tabs_list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    top: 32px;
+}
+
+.tab_btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 18px;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--ff_head);
+    font-size: 20px;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+}
+
+.tab_btn:hover {
+    color: var(--ink);
+}
+
+.tab_btn.is_active {
+    color: var(--ink);
+    background: var(--sand);
+}
+
+.tab_btn:focus-visible {
+    outline: 2px solid var(--saffron);
+    outline-offset: 3px;
+}
+
+.tab_btn_icon {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    color: var(--saffron_dark);
+}
+
+.tabs_panels {
+    min-width: 0;
+}
+
+.tab_panel[hidden] {
+    display: none;
+}
+
+.tab_panel:focus {
+    outline: none;
+}
+
+.tab_panel.is_active {
+    animation: panel_fade 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes panel_fade {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.section_head {
+    margin-bottom: 40px;
+}
+
+.section_head_title {
+    font-family: var(--ff_head);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.05;
+}
+
+.section_head_dates {
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+.part_grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+}
+
+.part_img {
+    width: 100%;
+    border-radius: 18px;
+}
+
+.part_text > * + * {
+    margin-top: 18px;
+}
+
+.part_text_wide {
+    max-width: 760px;
+}
+
+.part_accent {
+    font-family: var(--ff_head);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.35;
+}
+
+.program_box {
+    margin-top: 56px;
+    padding: 40px 44px;
+    background-color: var(--sand);
+    background-image: linear-gradient(rgba(251, 246, 238, 0.8), rgba(251, 246, 238, 0.8)), url("../img/bg_card.png");
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+.program_title {
+    font-family: var(--ff_head);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.program_list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 40px;
+    margin-top: 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.program_list li {
+    position: relative;
+}
+
+.program_teacher {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.program_teacher_label {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.program_teacher_name {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--ff_head);
+    font-weight: 400;
+    font-size: 26px;
+}
+
+.schedule_table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.schedule_table th {
+    padding: 0 20px 14px 0;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-align: left;
+    color: var(--muted);
+}
+
+.schedule_table td {
+    padding: 14px 20px 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    vertical-align: top;
+}
+
+.schedule_table td:first-child {
+    width: 34%;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.schedule_table td:last-child,
+.schedule_table th:last-child {
+    padding-right: 0;
+    text-align: right;
+}
+
+.first_kicker,
+.first_title,
+.first_subtitle {
+    animation: first_rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.first_title {
+    animation-delay: 0.12s;
+}
+
+.first_subtitle {
+    animation-delay: 0.24s;
+}
+
+@keyframes first_rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .first_kicker,
+    .first_title,
+    .first_subtitle,
+    .scroll_hint_shine,
+    .tab_panel.is_active {
+        animation: none;
+    }
+}
+
+@media (max-width: 850px) {
+    body {
+        font-size: 16px;
+    }
+
+    .first_section {
+        padding: 70px 0;
+    }
+
+    .first_title {
+        font-size: 60px;
+    }
+
+    .first_kicker {
+        font-size: 26px;
+    }
+
+    .tabs_section {
+        padding: 56px 0 72px;
+    }
+
+    .tabs_layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .tabs_list {
+        position: static;
+        top: auto;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .tab_btn {
+        flex: 1 1 0;
+        min-width: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 14px 10px;
+        font-size: 15px;
+        line-height: 1.25;
+        text-align: center;
+    }
+
+    .tab_btn_icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .section_head {
+        margin-bottom: 32px;
+        text-align: center;
+    }
+
+    .section_head_title {
+        font-size: 40px;
+    }
+
+    .part_grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .part_accent {
+        font-size: 21px;
+        text-align: center;
+    }
+
+    .program_box {
+        margin-top: 40px;
+        padding: 28px 20px;
+    }
+
+    .program_title {
+        font-size: 26px;
+    }
+
+    .program_list {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule_table td:first-child {
+        width: 40%;
+    }
+
+    .schedule_table td {
+        padding: 14px 12px 14px 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .first_title {
+        font-size: 48px;
+    }
+
+    .section_head_title {
+        font-size: 34px;
+    }
+}
